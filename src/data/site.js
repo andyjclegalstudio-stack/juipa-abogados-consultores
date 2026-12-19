@@ -1,16 +1,16 @@
 // ============================================================
 //  DATOS DEL ESTUDIO
-//  TODO: reemplazar teléfono, WhatsApp, correo y dirección
-//  por los datos reales antes de difundir la web.
+//  Marca oficial según el kit de diciembre de 2026: «Legisvalia»,
+//  en una sola palabra, con mayúscula inicial y sin tilde.
 // ============================================================
 export const SITE = {
-  name: 'Juipa & Asociados',
-  tagline: 'Abogados y Consultores',
+  name: 'Legisvalia',
+  tagline: 'Abogados & Consultores',
   city: 'Huánuco, Perú',
   phoneDisplay: '+51 925 544 692',
   phoneHref: '+51925544692',
   whatsapp: '51925544692', // sin "+" ni espacios
-  email: '',
+  email: '', // vacío: la fila de correo no se muestra
   address: 'Huánuco, Perú · Atención presencial previa cita',
   hours: 'Lunes a viernes, 9:00 a 18:00',
 };
@@ -21,6 +21,13 @@ export const SOON = 'Próximamente';
 
 export const waLink = (message) =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
+
+// Datos ciertos del estudio que se muestran bajo el titular (no son promesas de resultado).
+export const GARANTIAS = [
+  'El mismo abogado lleva su caso de principio a fin',
+  'Honorarios por escrito y por etapas',
+  'Sede en Huánuco, casos en todo el Perú',
+];
 
 export const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 

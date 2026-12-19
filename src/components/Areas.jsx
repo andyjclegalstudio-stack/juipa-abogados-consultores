@@ -5,9 +5,12 @@ import Reveal from './Reveal';
 import { PRACTICE_AREAS, waLink, CONTACT_READY, SOON } from '../data/site';
 
 export default function Areas() {
-  const [open, setOpen] = useState(PRACTICE_AREAS[0].id);
+  // En computadora se abre la primera materia; en celular empiezan cerradas para no alargar la página.
+  const [open, setOpen] = useState(() =>
+    window.matchMedia('(min-width: 768px)').matches ? PRACTICE_AREAS[0].id : null
+  );
 
-  // Abre el área cuando se llega desde el índice del inicio (#area-xxx)
+  // Abre el área cuando se llega desde un enlace #area-xxx (por ejemplo, del pie de página)
   useEffect(() => {
     const sync = () => {
       const h = window.location.hash;
@@ -20,7 +23,7 @@ export default function Areas() {
 
   return (
     <section id="areas" className="scroll-mt-20 border-b border-line bg-paper-2">
-      <div className="mx-auto max-w-6xl px-6 py-24 lg:py-32">
+      <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24 lg:py-32">
         <div className="grid items-end gap-6 lg:grid-cols-12">
           <Reveal className="lg:col-span-6">
             <p className="eyebrow">02 — Áreas de práctica</p>
@@ -36,7 +39,7 @@ export default function Areas() {
           </Reveal>
         </div>
 
-        <ul className="mt-16 border-t border-ink">
+        <ul className="mt-10 sm:mt-16 border-t border-ink">
           {PRACTICE_AREAS.map((a, i) => {
             const isOpen = open === a.id;
             return (
@@ -46,7 +49,7 @@ export default function Areas() {
                   onClick={() => setOpen(isOpen ? null : a.id)}
                   aria-expanded={isOpen}
                   aria-controls={`panel-${a.id}`}
-                  className="group grid w-full grid-cols-[2.5rem_1fr_auto] items-start gap-4 py-7 text-left sm:grid-cols-[5rem_1fr_auto] sm:py-8"
+                  className="group grid w-full grid-cols-[2.5rem_1fr_auto] items-start gap-4 py-5 text-left sm:grid-cols-[5rem_1fr_auto] sm:py-8"
                 >
                   <span className="pt-2 font-serif text-sm italic text-muted">
                     {String(i + 1).padStart(2, '0')}

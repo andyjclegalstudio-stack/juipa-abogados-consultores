@@ -9,6 +9,7 @@ import Faq from './components/Faq';
 import Contacto from './components/Contacto';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
+import BarraMovil from './components/BarraMovil';
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppButton />
+      <BarraMovil />
     </MotionConfig>
   );
 }

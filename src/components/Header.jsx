@@ -1,41 +1,65 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X, Sun, Moon, Phone } from 'lucide-react';
-import { SITE, CONTACT_READY, SOON } from '../data/site';
+import { SITE, waLink } from '../data/site';
 import { useTheme } from '../hooks/useTheme';
 
 const NAV = [
-  { label: 'Enfoque', href: '#enfoque' },
+  { label: 'Enfoque', href: '#enfoque', soloMovil: true },
   { label: 'Áreas de práctica', href: '#areas' },
   { label: 'Cómo trabajamos', href: '#proceso' },
   { label: 'Preguntas', href: '#preguntas' },
   { label: 'Contacto', href: '#contacto' },
 ];
 
-export function Wordmark({ className = '' }) {
+// Logotipo horizontal del kit de marca: denominación en Fraunces, filete vertical
+// y bajada en Inter con el «&» en Fraunces cursiva (burdeos, o latón sobre fondo oscuro).
+// Se compone con texto para que respete el modo día/noche. En pantallas angostas
+// se muestra solo la denominación, porque la bajada no se lee a ese tamaño.
+export function Wordmark({ className = '', sobreOscuro = false }) {
   return (
     <a
       href="#inicio"
-      className={`inline-flex flex-col leading-none ${className}`}
-      aria-label="Juipa & Asociados, ir al inicio"
+      className={`inline-flex shrink-0 items-center gap-4 whitespace-nowrap leading-none ${
+        sobreOscuro ? 'text-on-hero' : 'text-ink'
+      } ${className}`}
+      aria-label={`${SITE.name} ${SITE.tagline}, ir al inicio`}
     >
-      <span className="font-serif text-[1.5rem] font-normal tracking-tight text-ink">
-        Juipa <span className="italic text-accent">&amp;</span> Asociados
-      </span>
-      <span className="mt-1.5 text-[0.6rem] uppercase tracking-[0.34em] text-muted">
-        Abogados y Consultores
+      <span className="font-serif text-[1.7rem] font-normal tracking-tight">{SITE.name}</span>
+      <span
+        aria-hidden="true"
+        className={`hidden h-7 w-px sm:block ${sobreOscuro ? 'bg-on-hero/30' : 'bg-line'}`}
+      />
+      <span
+        className={`hidden text-[0.56rem] font-medium uppercase tracking-[0.32em] sm:inline ${
+          sobreOscuro ? 'text-on-hero-2' : 'text-muted'
+        }`}
+      >
+        Abogados{' '}
+        <span
+          className={`font-serif text-[0.85rem] normal-case italic tracking-normal ${
+            sobreOscuro ? 'text-brass' : 'text-accent'
+          }`}
+        >
+          &amp;
+        </span>{' '}
+        Consultores
       </span>
     </a>
   );
 }
 
-function ThemeButton({ theme, onToggle }) {
+function ThemeButton({ theme, onToggle, sobreOscuro }) {
   const dark = theme === 'dark';
   return (
     <button
       type="button"
       onClick={onToggle}
-      className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink-2 transition-colors hover:border-ink/40 hover:text-ink"
+      className={`grid h-10 w-10 place-items-center rounded-full border transition-colors ${
+        sobreOscuro
+          ? 'border-on-hero/25 text-on-hero-2 hover:border-on-hero/60 hover:text-on-hero'
+          : 'border-line text-ink-2 hover:border-ink/40 hover:text-ink'
+      }`}
       aria-label={dark ? 'Cambiar a modo día' : 'Cambiar a modo noche'}
       title={dark ? 'Modo día' : 'Modo noche'}
     >
@@ -61,7 +85,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -71,51 +95,47 @@ export default function Header() {
     document.body.style.overflow = open ? 'hidden' : '';
   }, [open]);
 
+  // Arriba de todo la cabecera flota sobre la portada oscura; al bajar toma el fondo papel.
+  const oscuro = !scrolled;
+
   return (
     <>
-      {/* Barra superior */}
-      <div className="hidden border-b border-line bg-paper-2 text-[0.78rem] text-ink-2 md:block">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-2">
-          <p>Penal · Policial · Constitucional · Civil · Laboral — {SITE.city}</p>
-          {CONTACT_READY ? (
-            <a
-              href={`tel:${SITE.phoneHref}`}
-              className="inline-flex items-center gap-2 transition-colors hover:text-accent"
-            >
-              <Phone size={13} strokeWidth={1.5} />
-              {SITE.phoneDisplay}
-            </a>
-          ) : (
-            <span className="italic text-muted">Línea de atención: {SOON.toLowerCase()}</span>
-          )}
-        </div>
-      </div>
-
       <header
-        className={`sticky top-0 z-40 bg-paper/90 backdrop-blur-md transition-[border-color] duration-300 ${
-          scrolled ? 'border-b border-line' : 'border-b border-transparent'
+        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
+          oscuro ? 'bg-transparent' : 'border-b border-line bg-paper/95 backdrop-blur-md'
         }`}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
-          <Wordmark />
+          <Wordmark sobreOscuro={oscuro} />
 
-          <nav className="hidden items-center gap-8 text-[0.9rem] text-ink-2 lg:flex" aria-label="Principal">
-            {NAV.map((n) => (
-              <a key={n.href} href={n.href} className="link-underline transition-colors hover:text-ink">
+          <nav
+            className={`hidden items-center gap-6 whitespace-nowrap text-[0.88rem] xl:flex ${
+              oscuro ? 'text-on-hero-2' : 'text-ink-2'
+            }`}
+            aria-label="Principal"
+          >
+            {NAV.filter((n) => !n.soloMovil).map((n) => (
+              <a
+                key={n.href}
+                href={n.href}
+                className={`link-underline transition-colors ${oscuro ? 'hover:text-on-hero' : 'hover:text-ink'}`}
+              >
                 {n.label}
               </a>
             ))}
           </nav>
 
           <div className="flex items-center gap-2">
-            <ThemeButton theme={theme} onToggle={toggleTheme} />
-            <a href="#contacto" className="btn-primary hidden !py-2.5 sm:inline-flex">
-              Agendar consulta
+            <ThemeButton theme={theme} onToggle={toggleTheme} sobreOscuro={oscuro} />
+            {/* El teléfono es la acción principal de la cabecera, como en los estudios de defensa de personas */}
+            <a href={`tel:${SITE.phoneHref}`} className="btn-primary hidden whitespace-nowrap !py-2.5 sm:inline-flex">
+              <Phone size={15} strokeWidth={1.6} />
+              {SITE.phoneDisplay}
             </a>
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="grid h-10 w-10 place-items-center text-ink lg:hidden"
+              className={`grid h-10 w-10 place-items-center xl:hidden ${oscuro ? 'text-on-hero' : 'text-ink'}`}
               aria-label="Abrir menú"
             >
               <Menu size={22} strokeWidth={1.5} />
@@ -128,7 +148,7 @@ export default function Header() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-50 flex flex-col bg-paper lg:hidden"
+            className="fixed inset-0 z-50 flex flex-col bg-paper xl:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -145,7 +165,7 @@ export default function Header() {
                 <X size={22} strokeWidth={1.5} />
               </button>
             </div>
-            <nav className="flex flex-1 flex-col px-6 pt-6" aria-label="Móvil">
+            <nav className="flex flex-1 flex-col px-6 pt-4" aria-label="Móvil">
               {NAV.map((n, i) => (
                 <motion.a
                   key={n.href}
@@ -154,7 +174,7 @@ export default function Header() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.05 + i * 0.05 }}
-                  className="flex items-baseline gap-4 border-b border-line py-5 font-serif text-3xl font-light text-ink"
+                  className="flex items-baseline gap-4 border-b border-line py-4 font-serif text-[1.7rem] font-light text-ink"
                 >
                   <span className="text-sm italic text-muted">0{i + 1}</span>
                   {n.label}
@@ -162,18 +182,18 @@ export default function Header() {
               ))}
             </nav>
             <div className="space-y-3 px-6 pb-8">
-              <a href="#contacto" onClick={() => setOpen(false)} className="btn-primary w-full">
-                Agendar consulta
+              <a
+                href={waLink('Hola, quisiera agendar una consulta.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="btn-primary w-full"
+              >
+                Escribir por WhatsApp
               </a>
-              {CONTACT_READY ? (
-                <a href={`tel:${SITE.phoneHref}`} className="btn-ghost w-full">
-                  <Phone size={15} strokeWidth={1.5} /> {SITE.phoneDisplay}
-                </a>
-              ) : (
-                <div className="btn-ghost w-full text-muted italic text-center justify-center">
-                  Línea telefónica: {SOON.toLowerCase()}
-                </div>
-              )}
+              <a href={`tel:${SITE.phoneHref}`} className="btn-ghost w-full">
+                <Phone size={15} strokeWidth={1.5} /> Llamar al {SITE.phoneDisplay}
+              </a>
             </div>
           </motion.div>
         )}

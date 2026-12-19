@@ -1,6 +1,6 @@
-# Juipa & Asociados · Abogados y Consultores
+# Legisvalia · Abogados & Consultores
 
-Sitio web del estudio jurídico **Juipa & Asociados**.
+Sitio web del estudio jurídico **Legisvalia** (antes Juipa & Asociados). La marca sigue la guía oficial de diciembre de 2026: «Legisvalia» en una sola palabra, sin tilde, con la bajada «Abogados & Consultores».
 
 ## Áreas de práctica
 - Derecho Penal y Procesal Penal
@@ -20,7 +20,7 @@ Sitio web del estudio jurídico **Juipa & Asociados**.
 
 ## Editar contenidos
 Todo el texto, teléfonos y áreas están en `src/data/site.js`.
-**Antes de difundir la web, reemplazar el teléfono, WhatsApp y correo de ejemplo.**
+Si el estudio tiene un correo oficial, se escribe en `email` y aparece solo en Contacto.
 
 ## Desarrollo
 ```bash

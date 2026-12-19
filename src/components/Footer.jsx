@@ -4,7 +4,7 @@ import { SITE, PRACTICE_AREAS, CONTACT_READY, SOON, waLink } from '../data/site'
 export default function Footer() {
   return (
     <footer className="bg-paper">
-      <div className="mx-auto max-w-6xl px-6 pb-10 pt-20">
+      <div className="mx-auto max-w-6xl px-6 pb-28 pt-16 sm:pt-20 md:pb-10">
         <div className="grid gap-12 border-b border-line pb-14 md:grid-cols-12">
           <div className="md:col-span-5">
             <Wordmark />

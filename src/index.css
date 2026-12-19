@@ -17,6 +17,10 @@
   --on-accent: #fbf9f5;
   --band: #5e1621;
   --on-band: #f5ece4;
+  --hero: #1b1916;
+  --on-hero: #f5f1ea;
+  --on-hero-2: #c9c1b4;
+  --brass: #d2a777;
   color-scheme: light;
 }
 
@@ -34,6 +38,10 @@
   --on-accent: #131210;
   --band: #2a1417;
   --on-band: #f0e6dc;
+  --hero: #0d0c0a;
+  --on-hero: #ece6dc;
+  --on-hero-2: #a9a195;
+  --brass: #d2a777;
   color-scheme: dark;
 }
 
@@ -50,6 +58,10 @@
   --color-on-accent: var(--on-accent);
   --color-band: var(--band);
   --color-on-band: var(--on-band);
+  --color-hero: var(--hero);
+  --color-on-hero: var(--on-hero);
+  --color-on-hero-2: var(--on-hero-2);
+  --color-brass: var(--brass);
 
   --font-serif: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
   --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;

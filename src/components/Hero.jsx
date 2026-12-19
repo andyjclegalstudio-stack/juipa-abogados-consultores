@@ -1,69 +1,82 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Check, Phone } from 'lucide-react';
 import Reveal from './Reveal';
-import { PRACTICE_AREAS, ROMAN, SITE } from '../data/site';
+import FormularioWhatsApp from './FormularioWhatsApp';
+import { GARANTIAS, SITE, waLink } from '../data/site';
 
+// Portada oscura a todo el ancho, con titular serif grande (al estilo de los grandes
+// estudios) y los canales de contacto a la vista desde el primer segundo.
+// No lleva fotografías de banco: si el estudio aporta fotos reales del equipo,
+// pueden ir de fondo en esta misma sección.
 export default function Hero() {
   return (
-    <section id="inicio" className="border-b border-line">
-      <div className="mx-auto grid max-w-6xl gap-16 px-6 pb-20 pt-14 md:pt-24 lg:grid-cols-12 lg:gap-10 lg:pb-28">
+    <section id="inicio" className="bg-hero text-on-hero">
+
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 pb-16 pt-28 sm:pt-32 lg:grid-cols-12 lg:items-end lg:gap-10 lg:pb-24 lg:pt-44">
         <div className="lg:col-span-7">
           <Reveal>
-            <p className="eyebrow">Estudio jurídico · {SITE.city}</p>
+            <p className="text-[0.72rem] font-medium uppercase tracking-[0.28em] text-brass">
+              Estudio jurídico · {SITE.city}
+            </p>
           </Reveal>
 
           <Reveal delay={0.06}>
-            <h1 className="mt-7 text-[2.6rem] font-light leading-[1.06] text-ink sm:text-6xl lg:text-[4.3rem]">
-              Defendemos tu <em className="font-normal italic text-accent">libertad</em>,{' '}
+            <h1 className="mt-6 text-[2.75rem] font-light leading-[1.04] sm:text-6xl lg:text-[4.6rem]">
+              Defendemos tu <em className="font-normal italic text-brass">libertad</em>,{' '}
               <br className="hidden sm:block" />
               tus derechos y tus intereses.
             </h1>
           </Reveal>
 
           <Reveal delay={0.12}>
-            <p className="mt-8 max-w-xl text-[1.08rem] leading-relaxed text-ink-2">
+            <p className="mt-7 max-w-xl text-[1.05rem] leading-relaxed text-on-hero-2">
               Somos un estudio fundado por la familia Juipa. Llevamos casos penales, policiales,
-              disciplinarios, constitucionales, civiles y laborales con trato directo: el abogado que
+              disciplinarios, constitucionales, civiles y laborales con trato directo. El abogado que
               estudia el expediente es el mismo que da la cara en cada audiencia.
             </p>
           </Reveal>
 
           <Reveal delay={0.18}>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <a href="#contacto" className="btn-primary group">
-                Agendar una consulta
-                <ArrowRight size={16} strokeWidth={1.5} className="transition-transform group-hover:translate-x-0.5" />
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a
+                href={waLink('Hola, quisiera realizar una consulta legal.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary group"
+              >
+                Escribir por WhatsApp
+                <ArrowUpRight size={16} strokeWidth={1.5} className="transition-transform group-hover:-translate-y-0.5" />
               </a>
-              <a href="#areas" className="btn-ghost">
-                Ver áreas de práctica
+              <a
+                href={`tel:${SITE.phoneHref}`}
+                className="inline-flex items-center justify-center gap-2 border border-on-hero/30 px-5 py-3 text-[0.9rem] font-medium text-on-hero transition-colors hover:border-on-hero"
+              >
+                <Phone size={15} strokeWidth={1.6} />
+                Llamar al {SITE.phoneDisplay}
               </a>
             </div>
           </Reveal>
-        </div>
 
-        {/* Índice de materias */}
-        <Reveal delay={0.24} className="lg:col-span-5 lg:pl-8">
-          <div className="border-t border-ink pt-5">
-            <p className="flex justify-between text-[0.7rem] uppercase tracking-[0.28em] text-muted">
-              <span>Índice de materias</span>
-              <span>{String(PRACTICE_AREAS.length).padStart(2, '0')}</span>
-            </p>
-            <ol className="mt-3 divide-y divide-line">
-              {PRACTICE_AREAS.map((a, i) => (
-                <li key={a.id}>
-                  <a href={`#area-${a.id}`} className="group flex items-baseline gap-5 py-3.5">
-                    <span className="w-7 font-serif text-sm italic text-muted">{ROMAN[i]}</span>
-                    <span className="flex-1 text-[0.98rem] text-ink transition-colors group-hover:text-accent">
-                      {a.title}
-                    </span>
-                    <ArrowUpRight
-                      size={15}
-                      strokeWidth={1.5}
-                      className="text-muted opacity-0 transition-all group-hover:-translate-y-0.5 group-hover:text-accent group-hover:opacity-100"
-                    />
-                  </a>
+          <Reveal delay={0.24}>
+            <ul className="mt-10 grid gap-3 border-t border-on-hero/15 pt-7 text-[0.88rem] text-on-hero-2 sm:grid-cols-3 sm:gap-6">
+              {GARANTIAS.map((g) => (
+                <li key={g} className="flex gap-2.5 leading-snug">
+                  <Check size={15} strokeWidth={1.8} className="mt-[0.15em] shrink-0 text-brass" />
+                  {g}
                 </li>
               ))}
-            </ol>
+            </ul>
+          </Reveal>
+        </div>
+
+        <Reveal delay={0.2} className="lg:col-span-5 lg:pl-6">
+          <div className="bg-card p-7 text-ink shadow-2xl shadow-black/30 sm:p-8">
+            <p className="font-serif text-[1.6rem] font-light leading-tight">
+              Cuéntenos <em className="italic text-accent">qué pasó.</em>
+            </p>
+            <p className="mt-2 text-[0.9rem] text-ink-2">
+              Un abogado del estudio revisa su mensaje y le responde por WhatsApp.
+            </p>
+            <FormularioWhatsApp rapida className="mt-6 !border-0 !bg-transparent" />
           </div>
         </Reveal>
       </div>

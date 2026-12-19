@@ -8,6 +8,7 @@ export default function WhatsAppButton() {
 }
 
 // Aparece recién al hacer scroll, para no tapar el contenido inicial.
+// Solo en pantallas medianas o grandes: en celular la reemplaza la BarraMovil.
 function FloatingButton() {
   const [visible, setVisible] = useState(false);
 
@@ -30,10 +31,10 @@ function FloatingButton() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
           transition={{ duration: 0.3 }}
-          className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 rounded-full bg-accent py-3 pl-4 pr-5 text-[0.88rem] font-medium text-on-accent shadow-lg shadow-black/15 transition-colors hover:bg-accent-hover"
+          className="fixed bottom-6 right-6 z-40 hidden md:inline-flex items-center gap-2.5 rounded-full bg-accent py-3 pl-4 pr-5 text-[0.88rem] font-medium text-on-accent shadow-lg shadow-black/15 transition-colors hover:bg-accent-hover"
         >
           <MessageCircle size={18} strokeWidth={1.6} />
-          <span className="hidden sm:inline">WhatsApp</span>
+          <span>WhatsApp</span>
         </motion.a>
       )}
     </AnimatePresence>

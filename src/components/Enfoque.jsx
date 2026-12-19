@@ -18,7 +18,7 @@ const PILARES = [
 export default function Enfoque() {
   return (
     <section id="enfoque" className="scroll-mt-20 border-b border-line">
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 lg:grid-cols-12 lg:py-32">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 sm:gap-12 sm:py-24 lg:grid-cols-12 lg:py-32">
         <Reveal className="lg:col-span-4">
           <p className="eyebrow">01 — Enfoque</p>
           <h2 className="mt-6 text-4xl font-light leading-[1.1] text-ink sm:text-5xl">
